@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Trivia Challenge</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-eyes" aria-hidden="true">
+    <div class="football-helmet">
+      <div class="helmet-shell">
+        <div class="helmet-stripe"></div>
+        <div class="helmet-gloss"></div>
+        <div class="helmet-earhole helmet-earhole-left"></div>
+        <div class="helmet-earhole helmet-earhole-right"></div>
+        <div class="helmet-opening">
+          <div class="eye eye-left">
+            <div class="eye-sclera">
+              <div class="eye-iris">
+                <svg class="eye-lightning" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <polyline class="bolt bolt-1" points="50,8 42,38 56,42 36,74 46,74 30,96" />
+                  <polyline class="bolt bolt-2" points="68,14 54,44 66,48 48,80" />
+                  <polyline class="bolt bolt-3" points="28,18 44,42 32,50 48,72" />
+                </svg>
+                <div class="eye-pupil"></div>
+              </div>
+            </div>
+          </div>
+          <div class="eye eye-right">
+            <div class="eye-sclera">
+              <div class="eye-iris">
+                <svg class="eye-lightning" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <polyline class="bolt bolt-1" points="50,8 58,38 44,42 64,74 54,74 70,96" />
+                  <polyline class="bolt bolt-2" points="32,14 46,44 34,48 52,80" />
+                  <polyline class="bolt bolt-3" points="72,18 56,42 68,50 52,72" />
+                </svg>
+                <div class="eye-pupil"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <svg class="helmet-facemask" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+          <g class="mask-bars" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 38 44 Q 210 18 382 44" />
+            <path d="M 24 114 Q 210 132 396 114" />
+            <path d="M 46 158 Q 210 176 374 158" />
+            <path d="M 96 196 Q 210 212 324 196" />
+            <line x1="210" y1="30" x2="210" y2="204" />
+            <path d="M 148 36 Q 144 120 156 202" />
+            <path d="M 272 36 Q 276 120 264 202" />
+            <path d="M 78 40 Q 62 120 104 196" />
+            <path d="M 342 40 Q 358 120 316 196" />
+          </g>
+          <rect class="mask-clip" x="28" y="34" width="18" height="20" rx="5" />
+          <rect class="mask-clip" x="374" y="34" width="18" height="20" rx="5" />
+          <rect class="mask-clip" x="14" y="104" width="18" height="20" rx="5" />
+          <rect class="mask-clip" x="388" y="104" width="18" height="20" rx="5" />
+        </svg>
+        <div class="helmet-chinstrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <main class="container">
+      <header>
+        <h1>Sports Trivia Challenge</h1>
+        <p class="subtitle">Test your knowledge across multiple sports</p>
+      </header>
+
+      <div id="score-bar" class="score-bar hidden" aria-live="polite">
+        <div class="stat"><span class="stat-label">Score</span><span id="live-score" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Question</span><span id="question-progress" class="stat-value">1 / 5</span></div>
+        <div class="stat"><span class="stat-label">Streak</span><span id="live-streak" class="stat-value">0</span></div>
+      </div>
+
+      <section id="category-container">
+        <h2 class="section-title">Choose a Sport Category</h2>
+        <div id="category-buttons" class="category-grid"></div>
+      </section>
+
+      <section id="quiz-container" class="hidden">
+        <div id="question-category-badge" class="category-badge"></div>
+        <div id="question-container" class="question-text"></div>
+        <div id="options-container" class="options-grid"></div>
+        <div id="feedback-container" class="feedback hidden" aria-live="polite"></div>
+        <button id="next-btn" class="btn-primary hidden" type="button" onclick="nextQuestion()">Next Question</button>
+      </section>
+
+      <section id="result-container" class="hidden">
+        <h2 id="result-title">Quiz Complete!</h2>
+        <p id="result-summary" class="result-summary"></p>
+        <div class="result-actions">
+          <button id="restart-btn" class="btn-primary" type="button" onclick="restartQuiz()">Play Again</button>
+          <button id="change-category-btn" class="btn-secondary" type="button" onclick="showCategories()">Change Category</button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="scores-panel" aria-label="Live sports scores">
+      <div class="scores-header">
+        <div class="scores-title-row">
+          <h2>Live Scores</h2>
+          <span id="scores-status-pill" class="live-pill">
+            <span class="live-dot" aria-hidden="true"></span>LIVE
+          </span>
+        </div>
+        <button id="refresh-scores-btn" class="refresh-btn" type="button" title="Refresh scores" onclick="fetchAllScores()">Refresh</button>
+      </div>
+      <div id="league-tabs" class="league-tabs" role="tablist" aria-label="Filter scores by league"></div>
+      <div id="scores-meta" class="scores-meta">Loading scoreboard...</div>
+      <div id="scores-list" class="scores-list" aria-live="polite"></div>
+    </aside>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
